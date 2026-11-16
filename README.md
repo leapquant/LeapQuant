@@ -12,7 +12,7 @@
 
 </div>
 
-> **Near-lossless 8-bit recurrent states, training-free.** LeapQuant quantizes the recurrent state of linear attention models in the Qwen, Kimi, and GLM families, achieving average speedups of **2.05–3.70×** at the kernel level and **1.57×** end to end.
+> **Near-lossless 8-bit recurrent states, training-free.** LeapQuant quantizes the recurrent state of linear attention models in the Qwen, Kimi, and GLM families, achieving average speedups of **2.05–3.70×** at the kernel level and **1.51×** end to end.
 
 ## 🔥 News
 
@@ -52,7 +52,7 @@ After the Compensator Tokens are removed, the residual can still have uneven mag
 
 ## 🚀 Results
 
-With accuracy comparable to the FP32 baseline, LeapQuant achieves average speedups of **2.05–3.70×** at the kernel level and **1.57×** for end-to-end inference on NVIDIA B200, RTX PRO 6000, and RTX 5090 GPUs.
+With accuracy comparable to the FP32 baseline, LeapQuant achieves average speedups of **2.05–3.70×** at the kernel level and **1.51×** for end-to-end inference on NVIDIA B200, RTX PRO 6000, and RTX 5090 GPUs.
 
 🎯 **Accuracy** (%) on AIME 2026, BeyondAIME (Beyond), GPQA-Diamond (GPQA), and LiveCodeBench v6 (LCB):
 
@@ -68,18 +68,18 @@ With accuracy comparable to the FP32 baseline, LeapQuant achieves average speedu
 <tr><td>BF16</td><td>72.1</td><td>33.7</td><td>66.2</td><td>49.6</td><td>76.7</td><td>57.2</td><td>90.6</td><td>74.6</td><td>96.8</td><td>78.8</td><td>90.2</td><td>84.0</td><td>72.5</td></tr>
 <tr><td colspan="14" align="center"><i>8-bit methods</i></td></tr>
 <tr><td><b>LeapQuant</b></td><td><b>87.9</b></td><td><b>64.0</b></td><td><b>81.8</b></td><td><b>64.1</b></td><td><b>91.1</b></td><td><b>83.2</b></td><td><b>91.2</b></td><td><b>87.5</b></td><td><b>99.0</b></td><td><b>85.3</b></td><td><b>91.6</b></td><td><b>85.8</b></td><td><b>84.4</b></td></tr>
-<tr><td>FP8</td><td>0.0</td><td>0.1</td><td>2.2</td><td>5.9</td><td>69.6</td><td>44.2</td><td>82.0</td><td>53.2</td><td>82.5</td><td>52.8</td><td>76.8</td><td>71.5</td><td>45.1</td></tr>
-<tr><td>INT8</td><td>3.9</td><td>1.8</td><td>17.2</td><td>10.7</td><td>87.4</td><td>66.8</td><td>90.4</td><td>67.4</td><td>67.5</td><td>41.8</td><td>61.3</td><td>56.0</td><td>47.7</td></tr>
 <tr><td>KVQuant</td><td>70.3</td><td>39.9</td><td>66.8</td><td>55.5</td><td>87.9</td><td>72.8</td><td>90.6</td><td>83.0</td><td>94.7</td><td>74.2</td><td>87.2</td><td>79.9</td><td>75.2</td></tr>
-<tr><td>QuaRot</td><td>11.4</td><td>7.4</td><td>38.2</td><td>35.6</td><td>91.0</td><td>76.2</td><td>90.9</td><td>78.6</td><td>88.3</td><td>61.0</td><td>84.7</td><td>72.0</td><td>61.3</td></tr>
 <tr><td>TurboQuant</td><td>67.9</td><td>43.2</td><td>62.0</td><td>42.2</td><td>83.8</td><td>67.3</td><td>89.9</td><td>73.8</td><td>95.4</td><td>78.4</td><td>89.9</td><td>84.7</td><td>73.2</td></tr>
+<tr><td>QuaRot</td><td>11.4</td><td>7.4</td><td>38.2</td><td>35.6</td><td>91.0</td><td>76.2</td><td>90.9</td><td>78.6</td><td>88.3</td><td>61.0</td><td>84.7</td><td>72.0</td><td>61.3</td></tr>
+<tr><td>INT8</td><td>3.9</td><td>1.8</td><td>17.2</td><td>10.7</td><td>87.4</td><td>66.8</td><td>90.4</td><td>67.4</td><td>67.5</td><td>41.8</td><td>61.3</td><td>56.0</td><td>47.7</td></tr>
+<tr><td>FP8</td><td>0.0</td><td>0.1</td><td>2.2</td><td>5.9</td><td>69.6</td><td>44.2</td><td>82.0</td><td>53.2</td><td>82.5</td><td>52.8</td><td>76.8</td><td>71.5</td><td>45.1</td></tr>
 <tr><td colspan="14" align="center"><i>6-bit methods</i></td></tr>
 <tr><td><b>LeapQuant</b></td><td><b>87.9</b></td><td><b>63.6</b></td><td><b>81.0</b></td><td><b>65.4</b></td><td><b>92.9</b></td><td><b>82.7</b></td><td><b>91.2</b></td><td><b>86.3</b></td><td><b>98.8</b></td><td><b>85.8</b></td><td><b>89.9</b></td><td><b>86.8</b></td><td><b>84.4</b></td></tr>
 <tr><td>TurboQuant</td><td>19.3</td><td>7.2</td><td>33.2</td><td>13.0</td><td>88.1</td><td>66.8</td><td>88.0</td><td>66.2</td><td>94.4</td><td>73.1</td><td>88.2</td><td>83.7</td><td>60.1</td></tr>
 <tr><td>MXFP6</td><td>0.0</td><td>0.0</td><td>0.8</td><td>0.5</td><td>71.4</td><td>44.8</td><td>82.7</td><td>53.4</td><td>59.2</td><td>34.6</td><td>63.3</td><td>58.0</td><td>39.1</td></tr>
 <tr><td>NVFP6</td><td>0.0</td><td>0.1</td><td>1.5</td><td>7.6</td><td>39.2</td><td>17.1</td><td>67.8</td><td>36.9</td><td>80.4</td><td>52.9</td><td>73.7</td><td>67.4</td><td>37.1</td></tr>
 <tr><td colspan="14" align="center"><i>4-bit methods</i></td></tr>
-<tr><td><b>LeapQuant</b></td><td><b>85.0</b></td><td><b>60.1</b></td><td><b>80.0</b></td><td><b>61.3</b></td><td><b>85.7</b></td><td><b>69.0</b></td><td><b>91.4</b></td><td><b>75.3</b></td><td><b>98.6</b></td><td><b>83.8</b></td><td><b>91.6</b></td><td><b>85.8</b></td><td><b>80.6</b></td></tr>
+<tr><td><b>LeapQuant</b></td><td><b>85.0</b></td><td><b>60.1</b></td><td><b>80.0</b></td><td><b>61.3</b></td><td><b>85.0</b></td><td><b>67.6</b></td><td><b>91.6</b></td><td><b>72.8</b></td><td><b>92.5</b></td><td><b>72.6</b></td><td><b>90.6</b></td><td><b>79.9</b></td><td><b>78.3</b></td></tr>
 <tr><td>TurboQuant</td><td>3.5</td><td>1.4</td><td>26.8</td><td>11.5</td><td>59.7</td><td>43.2</td><td>77.9</td><td>49.4</td><td>79.3</td><td>49.8</td><td>74.9</td><td>62.8</td><td>45.0</td></tr>
 <tr><td>MXFP4</td><td>0.0</td><td>0.0</td><td>3.7</td><td>0.3</td><td>25.3</td><td>18.6</td><td>70.9</td><td>29.3</td><td>1.7</td><td>2.8</td><td>25.4</td><td>22.6</td><td>16.7</td></tr>
 </tbody>
